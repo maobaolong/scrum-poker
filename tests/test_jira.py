@@ -109,6 +109,7 @@ def test_jc03_only_unestimated_tickets_enter_the_queue(jclient, japp, atlassian)
     assert snap["counters"]["backlog"] == {"estimated": 4, "total": 12, "points": 16}
     assert snap["ticket"]["url"] == "https://shop.atlassian.net/browse/SHOP-134"
     assert snap["ticket"]["epic"] == "Checkout revamp"
+    assert snap["ticket"]["author"] == "Sam Lee"
     assert snap["ticket"]["description"].startswith("<p>As a shopper")
 
 

@@ -32,6 +32,7 @@ class Ticket:
     story_points: float | None = None
     rank: int | None = None
     url: str | None = None
+    author: str | None = None
 
     @staticmethod
     def from_dict(data: dict[str, Any]) -> Ticket:
@@ -42,6 +43,7 @@ class Ticket:
             type=data.get("type"),
             priority=data.get("priority"),
             epic=data.get("epic"),
+            author=data.get("author"),
             labels=tuple(data.get("labels") or ()),
             description=data.get("description") or "",
             story_points=None if points is None else float(points),
@@ -56,6 +58,7 @@ class Ticket:
             "type": self.type,
             "priority": self.priority,
             "epic": self.epic,
+            "author": self.author,
             "labels": list(self.labels),
             "description": self.description,
             "url": self.url,

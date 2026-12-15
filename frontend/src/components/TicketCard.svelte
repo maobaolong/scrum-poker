@@ -35,6 +35,7 @@
     {#if ticket.type}<span class="chip">{ticket.type}</span>{/if}
     {#if ticket.priority}<span class="chip">{ticket.priority} priority</span>{/if}
     {#if ticket.epic}<span class="chip">Epic: {ticket.epic}</span>{/if}
+    {#if ticket.author}<span class="chip">Author: {ticket.author}</span>{/if}
     {#each ticket.labels as label (label)}<span class="chip chip-outline">{label}</span>{/each}
     <span class="position">Ticket {queue.position} of {queue.length}</span>
   </div>
