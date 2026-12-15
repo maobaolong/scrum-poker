@@ -237,3 +237,11 @@ Design: "The menu behind your name". Decided by the owner on 2026-11-25: Change 
 - [x] Change name in the menu behind your name
 
 Cases: UM-09 to UM-11.
+
+## After step 6: links in ticket text
+
+Design: "Ticket card". Asked for by the owner in issue #56 on 2026-12-14.
+
+- [x] Plain-text http and https addresses in the summary and description become links, in the room and Remote view
+
+Cases: JC-21, JC-22.

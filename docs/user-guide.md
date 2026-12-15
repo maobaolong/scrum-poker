@@ -76,6 +76,7 @@ your name or at the foot of the page.
 
 The top of the room shows the ticket being estimated: its key (a link to Jira), type,
 priority, epic, labels and description. Choose **Show more** to read a long description.
+Web addresses in the title and description are links that open in a new tab.
 
 1. Pick a card under **Your card**. You can change your mind until the cards are revealed.
 2. Choose **?** when you can't estimate the ticket. It doesn't count towards the average.
