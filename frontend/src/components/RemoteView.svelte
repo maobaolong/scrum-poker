@@ -8,6 +8,7 @@
   import { clock } from "../lib/format";
   import type { Snapshot } from "../lib/types";
   import CardFace from "./CardFace.svelte";
+  import LinkedText from "./LinkedText.svelte";
 
   let {
     snap,
@@ -41,7 +42,7 @@
   {:else}
     <div class="ticket" data-tour="ticket">
       <span class="key">{snap.ticket.key} · Ticket {snap.queue.position} of {snap.queue.length}</span>
-      <h1>{snap.ticket.summary}</h1>
+      <h1><LinkedText text={snap.ticket.summary} /></h1>
     </div>
 
     <div class="progress">
@@ -141,6 +142,7 @@
     font-weight: 700;
     font-size: 22px;
     line-height: 1.2;
+    overflow-wrap: anywhere;
   }
   .ticket {
     display: flex;

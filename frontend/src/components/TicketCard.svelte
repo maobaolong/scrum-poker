@@ -1,5 +1,7 @@
 <script lang="ts">
   import { points } from "../lib/format";
+  import { linkify } from "../lib/links";
+  import LinkedText from "./LinkedText.svelte";
   import type { Snapshot, TicketView } from "../lib/types";
 
   let { ticket, queue }: { ticket: TicketView; queue: Snapshot["queue"] } = $props();
@@ -15,6 +17,12 @@
     void key;
     expanded = false;
     queueMicrotask(measure);
+  });
+
+  // Plain-text addresses in the description become links, each time it is rendered.
+  $effect(() => {
+    void ticket.description;
+    if (description) linkify(description);
   });
 
   function measure() {
@@ -38,7 +46,7 @@
     {#each ticket.labels as label (label)}<span class="chip chip-outline">{label}</span>{/each}
     <span class="position">Ticket {queue.position} of {queue.length}</span>
   </div>
-  <h1>{ticket.summary}</h1>
+  <h1><LinkedText text={ticket.summary} /></h1>
   {#if ticket.estimate !== undefined}
     <p class="result">Jira has it at {points(ticket.estimate)}. Confirming replaces that.</p>
   {/if}
@@ -107,6 +115,7 @@
     font-size: 26px;
     line-height: 1.2;
     text-wrap: pretty;
+    overflow-wrap: anywhere;
   }
   .result {
     margin: 0;
