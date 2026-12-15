@@ -30,6 +30,8 @@ PAGE_LIMIT = 50  # the backlog never returns more than this per page, like Jira
 
 def _issue(ticket: dict[str, Any], index: int) -> dict[str, Any]:
     description = ticket.get("description") or ""
+    # A ticket may give Jira's rendered HTML itself, to test links Jira already made.
+    rendered = ticket.get("rendered_description") or f"<p>{html.escape(description)}</p>"
     epic = ticket.get("epic")
     return {
         "id": str(10000 + index),
@@ -47,7 +49,7 @@ def _issue(ticket: dict[str, Any], index: int) -> dict[str, Any]:
             "resolution": {"name": ticket["resolution"]} if ticket.get("resolution") else None,
             ESTIMATE_FIELD: ticket.get("story_points"),
         },
-        "renderedFields": {"description": f"<p>{html.escape(description)}</p>"},
+        "renderedFields": {"description": rendered},
     }
 
 

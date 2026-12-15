@@ -172,7 +172,7 @@ On confirm the adapter writes through the board's estimation endpoint. The estim
 
 ### Ticket card
 
-The card shows key and link, type, priority, epic, labels, and the Jira-rendered description, collapsed after a few lines. Show more and Show less are each reader's own: the description stays as they left it while others vote and the round moves on, and only a new ticket starts collapsed again. The rendered HTML is sanitized on the server with nh3 to an allowlist of formatting tags and http, https and mailto links before any browser sees it.
+The card shows key and link, type, priority, epic, labels, and the Jira-rendered description, collapsed after a few lines. Show more and Show less are each reader's own: the description stays as they left it while others vote and the round moves on, and only a new ticket starts collapsed again. The rendered HTML is sanitized on the server with nh3 to an allowlist of formatting tags and http, https and mailto links before any browser sees it. In the browser, plain-text web addresses in the summary and the description become links too (issue #56): only http and https ones, opening in a new tab with `rel="noopener noreferrer"`, without the punctuation that ends a sentence. Any other scheme, such as `javascript:` or `data:`, stays plain text; links Jira already made, code and preformatted blocks are left as they are. The links are built as page elements, never as HTML, and long addresses wrap, phones included. Remote view links the summary the same way; Mini mode keeps its one-line summary plain.
 
 ## Auth, rooms and delegates
 

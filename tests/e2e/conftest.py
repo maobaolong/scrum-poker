@@ -7,6 +7,7 @@ Each test gets its own server and room, so tests never see each other's state.
 
 from __future__ import annotations
 
+import json
 import os
 import socket
 import ssl
@@ -51,15 +52,20 @@ class Server(str):
 
 @contextmanager
 def serve(
-    folder: Path, tls: tuple[Path, Path] | None = None, extra: dict[str, str] | None = None
+    folder: Path,
+    tls: tuple[Path, Path] | None = None,
+    extra: dict[str, str] | None = None,
+    backlog: list[dict] | None = None,
 ) -> Iterator[str]:
     """Run the app on a free port with the fake sign-in and the fake Jira; yield its address.
+
+    The fake Jira serves the shared fake backlog, or `backlog` when given.
 
     With `tls` (a certificate and key file), uvicorn serves HTTPS itself, as the proxy
     would in production, and the app's address is https://localhost.
     """
     path = folder / "backlog.json"
-    path.write_text(BACKLOG.read_text())
+    path.write_text(json.dumps(backlog) if backlog is not None else BACKLOG.read_text())
     port = _free_port()
     base = Server(f"{'https' if tls else 'http'}://localhost:{port}")
     base.database = folder / "rooms.sqlite3"
