@@ -220,7 +220,7 @@ class JiraService:
         fields = [
             "summary",
             "issuetype",
-            "creator",
+            "reporter",
             "status",
             "resolution",
             "sprint",
@@ -390,7 +390,7 @@ def _ticket(
         "status": (fields.get("status") or {}).get("name"),
         "priority": (fields.get("priority") or {}).get("name"),
         "epic": epic,
-        "author": (fields.get("creator") or {}).get("displayName"),
+        "reporter": (fields.get("reporter") or {}).get("displayName"),
         "labels": fields.get("labels") or [],
         "description": description,
         "story_points": points if isinstance(points, int | float) else None,

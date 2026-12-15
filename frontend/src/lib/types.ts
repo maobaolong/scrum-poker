@@ -49,7 +49,7 @@ export interface TicketView {
   type: string | null;
   priority: string | null;
   epic: string | null;
-  author: string | null;
+  reporter: string | null;
   labels: string[];
   description: string;
   url: string | null;

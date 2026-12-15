@@ -15,7 +15,7 @@
   {
     "rank": 2,
     "key": "SHOP-134",
-    "author": "Sam Lee",
+    "reporter": "Sam Lee",
     "summary": "Order confirmation page redesign",
     "type": "Story",
     "priority": "Medium",

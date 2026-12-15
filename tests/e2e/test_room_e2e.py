@@ -64,11 +64,12 @@ def test_rq07_every_screen_follows_a_full_session(table):
             page = seat.page
             region = page.get_by_role("region", name="Current ticket")
             expect(region.get_by_text(key, exact=True)).to_be_visible()
-            author = region.get_by_text("Author: Sam Lee")
+            reporter = region.get_by_text(re.compile(r"^Reporter:"))
             if key == "SHOP-134":
-                expect(author).to_be_visible()
+                expect(reporter).to_have_text("Reporter: Sam Lee")
+                expect(reporter).to_be_visible()
             else:
-                expect(author).to_have_count(0)
+                expect(reporter).to_have_count(0)
             expect(page.get_by_label("Session counter")).to_contain_text(session)
             expect(page.get_by_label("Backlog counter")).to_contain_text(backlog)
 

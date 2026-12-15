@@ -36,7 +36,7 @@ def _issue(ticket: dict[str, Any], index: int) -> dict[str, Any]:
         "key": ticket["key"],
         "fields": {
             "summary": ticket.get("summary", ""),
-            "creator": {"displayName": ticket["author"]} if ticket.get("author") else None,
+            "reporter": {"displayName": ticket["reporter"]} if ticket.get("reporter") else None,
             "issuetype": _issue_type(ticket.get("type") or "Story"),
             "priority": {"name": ticket.get("priority") or "Medium"},
             "labels": list(ticket.get("labels") or []),
