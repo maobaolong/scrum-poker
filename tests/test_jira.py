@@ -109,8 +109,21 @@ def test_jc03_only_unestimated_tickets_enter_the_queue(jclient, japp, atlassian)
     assert snap["counters"]["backlog"] == {"estimated": 4, "total": 12, "points": 16}
     assert snap["ticket"]["url"] == "https://shop.atlassian.net/browse/SHOP-134"
     assert snap["ticket"]["epic"] == "Checkout revamp"
-    assert snap["ticket"]["author"] == "Sam Lee"
     assert snap["ticket"]["description"].startswith("<p>As a shopper")
+
+
+def test_jc23_the_ticket_names_its_reporter_when_jira_gives_one(jclient, japp, atlassian):
+    connect(japp, atlassian)
+
+    with facilitator(jclient) as ws:
+        snap = ready(ws)
+        assert "reporter" in atlassian.last_fields.split(",")
+        assert snap["ticket"]["key"] == "SHOP-134"
+        assert snap["ticket"]["reporter"] == "Sam Lee"
+
+        ws.send_json({"type": "skip"})
+        snap = state(ws, lambda s: s["ticket"]["key"] == "SHOP-138")
+        assert snap["ticket"]["reporter"] is None
 
 
 def test_jc15_epics_stay_out_of_the_queue_and_the_counters(jclient, japp, atlassian):
